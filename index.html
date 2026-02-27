@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MERN Simple App</title>
+</head>
+<body>
+  <h1>Simple MERN Stack App</h1>
+  <div id="message">Loading...</div>
+  <button onclick="fetchMessage()">Refresh</button>
+
+  <script>
+    async function fetchMessage() {
+      try {
+        const response = await fetch('http://localhost:5000/api/message');
+        const data = await response.json();
+        document.getElementById('message').textContent = data.message;
+      } catch (error) {
+        document.getElementById('message').textContent = 'Error: ' + error.message;
+      }
+    }
+    fetchMessage();
+  </script>
+</body>
+</html>
